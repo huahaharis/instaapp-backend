@@ -12,20 +12,15 @@ Route::get('/test', function () {
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 
 Route::middleware('auth:sanctum')->group(function () {
-    
-    // 🔐 Auth
-    Route::post('/logout', [AuthController::class, 'logout']);
-
-    // 📸 Posts
     Route::get('/posts', [PostController::class, 'index']);
     Route::post('/posts', [PostController::class, 'store']);
+    Route::get('/posts/{post}', [PostController::class, 'show']);
     Route::delete('/posts/{post}', [PostController::class, 'destroy']);
 
-    // 💬 Comments
-    Route::post('/posts/{post}/comments', [CommentController::class, 'store']);
+    Route::post('/posts/{postId}/like', [LikeController::class, 'toggleLike']);
 
-    // ❤️ Likes
-    Route::post('/posts/{post}/like', [LikeController::class, 'toggleLike']);
+    Route::post('/posts/{post}/comments', [CommentController::class, 'store']);
 });
